@@ -1,0 +1,497 @@
+
+/* Global Styles */
+:root {
+    --primary-color: #00a8ff;
+    --secondary-color: #0097e6;
+    --dark-color: #1e272e;
+    --light-color: #f5f6fa;
+    --accent-color: #e84118;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    overflow-x: hidden;
+}
+
+/* Header Styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(30, 39, 46, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.logo img {
+    height: 50px;
+}
+
+.company-name h1 {
+    font-size: 1.8rem;
+    background: linear-gradient(to right, var(--primary-color), #00d2d3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+nav a {
+    color: var(--light-color);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Background Video */
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* Main Content */
+main {
+    padding: 8rem 2rem 2rem;
+    min-height: 100vh;
+}
+
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba(30, 39, 46, 0.7);
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+}
+
+.feature {
+    flex: 1;
+    min-width: 300px;
+    margin: 1rem;
+    padding: 2rem;
+    background-color: rgba(0, 168, 255, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+}
+
+.feature i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Team Section */
+.team {
+    padding: 4rem 2rem;
+    background-color: rgba(30, 39, 46, 0.9);
+}
+
+.team h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-member {
+    position: relative;
+    height: 350px;
+    perspective: 1000px;
+}
+
+.team-member img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: all 0.5s ease;
+}
+
+.member-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 168, 255, 0.9);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: rotateY(180deg);
+    transition: all 0.5s ease;
+    backface-visibility: hidden;
+}
+
+.team-member:hover img {
+    transform: rotateY(180deg);
+    opacity: 0;
+}
+
+.team-member:hover .member-info {
+    transform: rotateY(0deg);
+    opacity: 1;
+}
+
+.member-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.member-info p {
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.social {
+    margin-top: 1rem;
+}
+
+.social a {
+    color: var(--light-color);
+    margin: 0 0.5rem;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+.social a:hover {
+    color: var(--dark-color);
+}
+
+/* Login Page Styles */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--dark-color), #2d3436);
+}
+
+.login-container {
+    background-color: rgba(30, 39, 46, 0.9);
+    padding: 3rem;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-header img {
+    height: 80px;
+    margin-bottom: 1rem;
+}
+
+.login-header h2 {
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--light-color);
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+}
+
+.form-links {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.form-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.form-links a:hover {
+    color: var(--light-color);
+}
+
+/* About Page Styles */
+.about-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8rem 2rem 4rem;
+}
+
+.about-section {
+    margin-bottom: 4rem;
+    background-color: rgba(30, 39, 46, 0.7);
+    padding: 2rem;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.about-section h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-section p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.mission {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: rgba(0, 168, 255, 0.1);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 0 5px 5px 0;
+}
+
+.mission h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.mission p {
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+.founders {
+    margin-bottom: 4rem;
+}
+
+.founders h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.founder-card {
+    display: flex;
+    background-color: rgba(30, 39, 46, 0.7);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(5px);
+}
+
+.founder-card img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.founder-info {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.founder-info h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.founder-info .title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #a4b0be;
+}
+
+.technology {
+    background-color: rgba(30, 39, 46, 0.7);
+    padding: 2rem;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.technology h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tech-features {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.tech-feature {
+    flex: 1;
+    min-width: 250px;
+    margin: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: rgba(0, 168, 255, 0.1);
+    border-radius: 10px;
+}
+
+.tech-feature i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.tech-feature h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: rgba(30, 39, 46, 0.9);
+}
+
+.footer-links {
+    margin-top: 1rem;
+}
+
+.footer-links a {
+    color: var(--light-color);
+    margin: 0 1rem;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .company-name {
+        margin: 1rem 0;
+    }
+    
+    nav {
+        margin-top: 1rem;
+    }
+    
+    .features {
+        flex-direction: column;
+    }
+    
+    .feature {
+        margin: 1rem 0;
+    }
+    
+    .founder-card {
+        flex-direction: column;
+    }
+    
+    .founder-card img {
+        width: 100%;
+        height: auto;
+    }
+}
